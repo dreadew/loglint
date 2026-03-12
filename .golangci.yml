@@ -1,0 +1,30 @@
+run:
+  timeout: 5m
+  go: "1.22"
+
+linters:
+  enable:
+    - govet
+    - errcheck
+    - staticcheck
+    - gosimple
+    - ineffassign
+    - unused
+    - gofmt
+    - misspell
+    - revive
+
+linters-settings:
+  revive:
+    rules:
+      - name: exported
+      - name: unexported-return
+
+issues:
+  exclude-rules:
+    - path: testdata/
+      linters:
+        - all
+    - path: _test\.go
+      linters:
+        - errcheck
